@@ -1,0 +1,9 @@
+Even though our ProductRepository interface is empty inside, it extends JpaRepository<Product, Long>. 
+Because of inheritance in Java, ProductRepository inherits all the methods declarations from JpaRepository and its parent interfaces like CrudRepository and ListCrudRepository. 
+That is why methods like save, findById, findAll, and deleteById are already known at compile time and ProductService can call them without any compilation errors.
+
+At runtime, Spring Data JPA takes care of the actual implementation. When the application starts, Spring scans the project, notices that ProductRepository extends JpaRepository, and uses Java's dynamic proxies to generate an implementation class.
+
+That generated class uses Spring Data JPA's built-in SimpleJpaRepository under the hood, which works with Hibernate to run the SQL queries on the H2 database. 
+Then Spring keeps this generated object ready and passes it into ProductService through its constructor, so everything works even though I never wrote the implementation myself.
+
